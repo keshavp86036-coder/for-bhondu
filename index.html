@@ -1,0 +1,183 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Sorry Baddie Ji 💛</title>
+
+  <style>
+    * { box-sizing: border-box; }
+
+    body {
+      margin: 0;
+      font-family: 'Segoe UI', sans-serif;
+      background: linear-gradient(135deg, #ffd6e7, #d6f0ff);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      height: 100vh;
+      overflow: hidden;
+      text-align: center;
+      position: relative;
+    }
+
+    /* Floating hearts & sparkles */
+    .bg {
+      position: absolute;
+      inset: 0;
+      overflow: hidden;
+      z-index: 0;
+    }
+
+    .heart, .sparkle {
+      position: absolute;
+      bottom: -40px;
+      opacity: 0.7;
+      animation: floatUp linear infinite;
+    }
+
+    .heart {
+      width: 18px;
+      height: 18px;
+      background: #ff6fa5;
+      transform: rotate(45deg);
+      border-radius: 4px;
+    }
+
+    .heart::before,
+    .heart::after {
+      content: "";
+      position: absolute;
+      width: 18px;
+      height: 18px;
+      background: #ff6fa5;
+      border-radius: 50%;
+    }
+
+    .heart::before { top: -9px; left: 0; }
+    .heart::after { left: -9px; top: 0; }
+
+    .sparkle {
+      width: 6px;
+      height: 6px;
+      background: white;
+      border-radius: 50%;
+      opacity: 0.8;
+    }
+
+    @keyframes floatUp {
+      from { transform: translateY(0) scale(1) rotate(45deg); }
+      to { transform: translateY(-110vh) scale(1.4) rotate(45deg); }
+    }
+
+    .container {
+      padding: 20px;
+      max-width: 350px;
+      width: 90%;
+      z-index: 1;
+    }
+
+    h1 {
+      font-size: 2.2rem;
+      margin: 10px 0 5px;
+      color: #ff4d88;
+    }
+
+    p {
+      margin: 0 0 20px;
+      color: #555;
+      font-size: 0.95rem;
+    }
+
+    img {
+      width: 180px;
+      max-width: 100%;
+      margin-bottom: 15px;
+    }
+
+    .buttons {
+      display: flex;
+      gap: 10px;
+      justify-content: center;
+      margin-top: 10px;
+    }
+
+    button {
+      border: none;
+      padding: 12px 18px;
+      font-size: 1rem;
+      border-radius: 12px;
+      cursor: pointer;
+      transition: all 0.25s ease;
+    }
+
+    #yesBtn { background: #4caf50; color: white; }
+    #noBtn { background: #ff4d4d; color: white; }
+
+    .thankyou { display: none; }
+  </style>
+</head>
+
+<body>
+  <div class="bg" id="bg"></div>
+
+  <div class="container" id="main">
+    <img src="gif1.gif" alt="Cute sorry gif" />
+
+    <h1>Sorry baddie ji 💛</h1>
+    <p>Will you forgive your bhondu?</p>
+
+    <div class="buttons">
+      <button id="yesBtn">Yes 🥺</button>
+      <button id="noBtn">No 🙈</button>
+    </div>
+  </div>
+
+  <div class="container thankyou" id="thankyou">
+    <img src="gif2.gif" alt="Happy gif" />
+    <h1>Thank you baddie ji 💖</h1>
+  </div>
+
+  <script>
+    const yesBtn = document.getElementById('yesBtn');
+    const noBtn = document.getElementById('noBtn');
+    const main = document.getElementById('main');
+    const thankyou = document.getElementById('thankyou');
+
+    let scaleYes = 1;
+    let scaleNo = 1;
+
+    noBtn.addEventListener('click', () => {
+      scaleYes += 0.2;
+      scaleNo -= 0.15;
+
+      yesBtn.style.transform = `scale(${scaleYes})`;
+      noBtn.style.transform = `scale(${Math.max(scaleNo, 0)})`;
+
+      if (scaleNo <= 0.2) noBtn.style.display = 'none';
+    });
+
+    yesBtn.addEventListener('click', () => {
+      main.style.display = 'none';
+      thankyou.style.display = 'block';
+    });
+
+    /* Generate floating hearts & sparkles */
+    const bg = document.getElementById('bg');
+
+    function createElement(type) {
+      const el = document.createElement('div');
+      el.className = type;
+      el.style.left = Math.random() * 100 + 'vw';
+      el.style.animationDuration = 4 + Math.random() * 6 + 's';
+      el.style.opacity = 0.4 + Math.random() * 0.6;
+      bg.appendChild(el);
+
+      setTimeout(() => el.remove(), 10000);
+    }
+
+    setInterval(() => createElement('heart'), 600);
+    setInterval(() => createElement('sparkle'), 400);
+  </script>
+</body>
+</html>
